@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Réservation de salles</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="header">
+    <h1>Réservation de salles</h1>
+    <p class="subtitle">Créneaux d'1h · max 7 jours · annulation jusqu'à 2h avant</p>
+  </header>
+
+  <main class="container">
+    <section id="login-section" class="card">
+      <h2>Connexion</h2>
+      <form id="login-form">
+        <label>Email
+          <input type="email" id="email" required placeholder="etudiant@demo.fr" />
+        </label>
+        <label>Mot de passe
+          <input type="password" id="password" required placeholder="etudiant123" />
+        </label>
+        <button type="submit" class="btn primary">Se connecter</button>
+      </form>
+      <div class="demo-accounts">
+        <p><strong>Démo :</strong></p>
+        <button type="button" class="btn ghost" data-email="etudiant@demo.fr" data-pass="etudiant123">Étudiant</button>
+        <button type="button" class="btn ghost" data-email="responsable@demo.fr" data-pass="responsable123">Responsable</button>
+      </div>
+    </section>
+
+    <section id="app-section" class="hidden">
+      <div class="toolbar card">
+        <div>
+          <span id="user-badge"></span>
+          <span id="role-badge" class="badge"></span>
+        </div>
+        <button id="logout-btn" class="btn ghost">Déconnexion</button>
+      </div>
+
+      <!-- Étudiant -->
+      <div id="student-panel" class="hidden">
+        <section class="card">
+          <h2>Réserver une salle</h2>
+          <div class="form-row">
+            <label>Salle
+              <select id="room-select"></select>
+            </label>
+            <label>Date
+              <input type="date" id="avail-date" />
+            </label>
+            <button id="load-slots-btn" class="btn primary">Voir disponibilités</button>
+          </div>
+          <div id="slots-grid" class="slots-grid"></div>
+        </section>
+        <section class="card">
+          <h2>Mes réservations</h2>
+          <div id="my-reservations" class="table-wrap"></div>
+        </section>
+      </div>
+
+      <!-- Responsable -->
+      <div id="manager-panel" class="hidden">
+        <section class="card">
+          <h2>Gérer les salles</h2>
+          <form id="room-form" class="form-row">
+            <input type="text" id="room-name" placeholder="Nom de la salle" required />
+            <input type="number" id="room-capacity" placeholder="Capacité" min="1" value="10" required />
+            <button type="submit" class="btn primary">Ajouter</button>
+          </form>
+          <div id="rooms-admin" class="table-wrap"></div>
+        </section>
+        <section class="card">
+          <h2>Planning global</h2>
+          <div class="form-row">
+            <label>Du <input type="date" id="plan-from" /></label>
+            <label>Au <input type="date" id="plan-to" /></label>
+            <button id="load-planning-btn" class="btn primary">Actualiser</button>
+          </div>
+          <div id="planning-table" class="table-wrap"></div>
+        </section>
+        <section class="card">
+          <h2>Demandes en attente</h2>
+          <div id="pending-list" class="table-wrap"></div>
+        </section>
+      </div>
+    </section>
+
+    <div id="toast" class="toast hidden"></div>
+  </main>
+
+  <footer class="footer">
+    <a href="/docs" target="_blank">Documentation API (OpenAPI)</a>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
